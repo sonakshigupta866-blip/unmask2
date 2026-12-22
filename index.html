@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unmask — Scam detection lab</title>
+  <meta name="description" content="Review scam cues, profile details, image traces and clip transcripts.">
+  <link rel="icon" type="image/png" href="logo-icon.png">
+  <link rel="apple-touch-icon" href="logo-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h1 class="sr">Unmask — Fraud detection. Redefined.</h1>
+        <img class="logo-full" src="logo.png" width="338" height="208" alt="Unmask — Fraud detection. Redefined.">
+        <p class="tag" data-i18n="tagline"></p>
+      </div>
+
+      <nav class="nav" role="tablist" aria-orientation="vertical" aria-label="Sections">
+        <p class="navhead" data-i18n="nav.tools"></p>
+        <button role="tab" id="tab-message" aria-controls="panel-message" aria-selected="true"><span class="ico" aria-hidden="true">💬</span><span data-i18n="nav.message"></span></button>
+        <button role="tab" id="tab-identity" aria-controls="panel-identity" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🪪</span><span data-i18n="nav.identity"></span></button>
+        <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🖼️</span><span data-i18n="nav.image"></span></button>
+        <button role="tab" id="tab-clip" aria-controls="panel-clip" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">▶</span><span data-i18n="clip.nav"></span></button>
+        <button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🧪</span><span data-i18n="nav.lab"></span></button>
+        <p class="navhead" data-i18n="nav.learn"></p>
+        <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">ℹ️</span><span data-i18n="nav.about"></span></button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="lang" role="group" aria-labelledby="lang-label">
+          <span id="lang-label" data-i18n="lang.label"></span>
+          <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="hi" lang="hi">हिंदी</button>
+        </div>
+        <p class="privacy-mini">🔒 <span data-i18n="privacy.short"></span></p>
+        <div id="status" class="status local" role="status" aria-live="polite"><span class="dot"></span><span class="txt" data-i18n="status.local"></span></div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main id="main">
+      <div class="privacy-banner" role="note"><b data-i18n="privacy.title"></b> <span id="privacy-body"></span></div>
+
+      <!-- MESSAGE -->
+      <section id="panel-message" role="tabpanel" aria-labelledby="tab-message" class="panel">
+        <div class="col input">
+          <h2 data-i18n="msg.title"></h2>
+          <p class="hint" data-i18n="msg.hint"></p>
+          <label for="msg-text" class="sr" data-i18n="nav.message"></label>
+          <textarea spellcheck="false" id="msg-text" rows="6" maxlength="6000" data-i18n-ph="msg.placeholder"></textarea>
+          <div class="row">
+            <button class="primary" id="msg-run" data-i18n="msg.run"></button>
+            <span class="or" data-i18n="msg.or"></span>
+          </div>
+          <div class="chips" id="msg-samples"></div>
+        </div>
+        <div class="col output" id="msg-out" aria-live="polite"><div class="empty" data-i18n="msg.empty"></div></div>
+      </section>
+
+      <!-- IDENTITY -->
+      <section id="panel-identity" role="tabpanel" aria-labelledby="tab-identity" class="panel" hidden>
+        <div class="col input">
+          <h2 data-i18n="id.title"></h2>
+          <p class="hint" data-i18n="id.hint"></p>
+          <form id="id-form" class="grid" autocomplete="off">
+            <label><span data-i18n="id.name"></span><input maxlength="500" name="name" placeholder="Insp. Raj Sharma"></label>
+            <label><span data-i18n="id.handle"></span><input maxlength="500" name="handle" placeholder="@cybercell_official"></label>
+            <label><span data-i18n="id.email"></span><input maxlength="500" name="email" type="email" placeholder="name@domain.com"></label>
+            <label><span data-i18n="id.claim"></span><input maxlength="500" name="claim" placeholder="Police officer, Delhi Cyber Cell"></label>
+            <label class="wide"><span data-i18n="id.bio"></span><textarea name="bio" rows="2" maxlength="500"></textarea></label>
+            <label><span data-i18n="id.age"></span><input maxlength="500" name="accountAgeDays" type="number" min="0"></label>
+            <label><span data-i18n="id.posts"></span><input maxlength="500" name="posts" type="number" min="0"></label>
+            <label><span data-i18n="id.followers"></span><input maxlength="500" name="followers" type="number" min="0"></label>
+            <label><span data-i18n="id.following"></span><input maxlength="500" name="following" type="number" min="0"></label>
+            <label class="check"><input type="checkbox" name="hasPhoto" checked> <span data-i18n="id.photo"></span></label>
+            <label class="check"><input type="checkbox" name="platformVerified"> <span data-i18n="id.verified"></span></label>
+          </form>
+          <div class="row"><button class="primary" id="id-run" data-i18n="id.run"></button><span class="or" data-i18n="id.or"></span></div>
+          <div class="chips" id="id-samples"></div>
+        </div>
+        <div class="col output" id="id-out" aria-live="polite"><div class="empty" data-i18n="id.empty"></div></div>
+      </section>
+
+      <!-- IMAGE -->
+      <section id="panel-image" role="tabpanel" aria-labelledby="tab-image" class="panel" hidden>
+        <div class="col input">
+          <h2 data-i18n="img.title"></h2>
+          <p class="hint" data-i18n="img.hint"></p>
+          <label class="drop" id="img-drop">
+            <input type="file" id="img-file" accept="image/jpeg,image/png,image/webp">
+            <span id="img-drop-text" data-i18n="img.drop"></span>
+          </label>
+          <label for="img-caption" data-i18n="img.caption"></label>
+          <input id="img-caption" maxlength="1000" data-i18n-ph="img.captionPh">
+          <div class="row"><button class="primary" id="img-run" disabled data-i18n="img.run"></button><span class="or" data-i18n="img.or"></span></div>
+          <div class="chips" id="img-samples"></div>
+        </div>
+        <div class="col output" id="img-out" aria-live="polite"><div class="empty" data-i18n="img.empty"></div></div>
+      </section>
+
+      <section id="panel-clip" role="tabpanel" aria-labelledby="tab-clip" class="panel" hidden>
+        <div class="col input">
+          <h2 data-i18n="clip.nav"></h2>
+          <p class="hint" data-i18n="clip.hint"></p>
+          <label class="drop"><input type="file" id="clip-file" accept="audio/*,video/*"><span data-i18n="clip.select"></span></label>
+          <div id="clip-preview"></div>
+          <label for="clip-text" data-i18n="clip.words"></label>
+          <textarea rows="4" id="clip-text" maxlength="6000"></textarea>
+          <div class="row">
+            <button class="primary" id="clip-run" data-i18n="clip.run" disabled></button>
+            <button class="ghost" id="clip-clear" data-i18n="clip.clear"></button>
+          </div>
+          <div class="chips">
+            <button class="chip" id="clip-demo" data-i18n="clip.demo"></button>
+            <button class="chip" id="video-demo" data-i18n="video.demo"></button>
+          </div>
+        </div>
+        <div class="col output" aria-live="polite" id="clip-out"><div class="empty" data-i18n="clip.empty"></div></div>
+      </section>
+
+      <!-- LAB -->
+      <section id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" class="panel single" hidden>
+        <div class="col">
+          <h2 data-i18n="lab.title"></h2>
+          <p class="hint" data-i18n="lab.hint"></p>
+          <div class="row"><button class="primary" id="lab-run" data-i18n="lab.run"></button><button class="ghost" id="challenge" data-i18n="challenge.run"></button></div>
+          <div id="lab-out" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- INFO SECTIONS (filled from i18n.js) -->
+      <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="panel single info-panel" hidden></section>
+
+      <footer>
+        <p data-i18n="footer"></p>
+        <p class="by" id="footer-by"></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="engine.js"></script>
+  <script src="forensics.js"></script>
+  <script src="samples.js"></script>
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
