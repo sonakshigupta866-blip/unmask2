@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unmask — Scam detection lab</title>
-  <meta name="description" content="Review scam cues, profile details, image traces and clip transcripts.">
-  <link rel="icon" type="image/png" href="logo-icon.png">
-  <link rel="apple-touch-icon" href="logo-icon.png">
+  <title>Unmask — Explainable AI Deception Detection</title>
+  <meta name="description" content="Detect fake messages, impersonation accounts and manipulated images in English, Hindi and Hinglish — with an explanation for every verdict. Nothing is saved.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='1' stop-color='%23a78bfa'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%230b1736'/><path d='M5 13c3-4.5 19-4.5 22 0-1 7-6.5 10-11 10S6 20 5 13z' fill='url(%23g)'/><circle cx='11.5' cy='14.5' r='2.2' fill='%230b1736'/><circle cx='20.5' cy='14.5' r='2.2' fill='%230b1736'/></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/600.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,9 +19,11 @@
     <!-- ============ SIDEBAR ============ -->
     <aside class="sidebar">
       <div class="brand">
-        <h1 class="sr">Unmask — Fraud detection. Redefined.</h1>
-        <img class="logo-full" src="logo.png" width="338" height="208" alt="Unmask — Fraud detection. Redefined.">
-        <p class="tag" data-i18n="tagline"></p>
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M3 12c4-5.5 22-5.5 26 0-1 8-8 12-13 12S4 20 3 12z" fill="url(#lg)"/><circle cx="10.5" cy="14" r="2.6" fill="#0b1736"/><circle cx="21.5" cy="14" r="2.6" fill="#0b1736"/></svg>
+        <div>
+          <h1>Unmask</h1>
+          <p class="tag" data-i18n="tagline"></p>
+        </div>
       </div>
 
       <nav class="nav" role="tablist" aria-orientation="vertical" aria-label="Sections">
@@ -26,9 +31,10 @@
         <button role="tab" id="tab-message" aria-controls="panel-message" aria-selected="true"><span class="ico" aria-hidden="true">💬</span><span data-i18n="nav.message"></span></button>
         <button role="tab" id="tab-identity" aria-controls="panel-identity" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🪪</span><span data-i18n="nav.identity"></span></button>
         <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🖼️</span><span data-i18n="nav.image"></span></button>
-        <button role="tab" id="tab-clip" aria-controls="panel-clip" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">▶</span><span data-i18n="clip.nav"></span></button>
         <button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🧪</span><span data-i18n="nav.lab"></span></button>
         <p class="navhead" data-i18n="nav.learn"></p>
+        <button role="tab" id="tab-safety" aria-controls="panel-safety" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🛡️</span><span data-i18n="nav.safety"></span></button>
+        <button role="tab" id="tab-law" aria-controls="panel-law" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">⚖️</span><span data-i18n="nav.law"></span></button>
         <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">ℹ️</span><span data-i18n="nav.about"></span></button>
       </nav>
 
@@ -39,7 +45,7 @@
           <button type="button" class="lang-btn" data-lang="hi" lang="hi">हिंदी</button>
         </div>
         <p class="privacy-mini">🔒 <span data-i18n="privacy.short"></span></p>
-        <div id="status" class="status local" role="status" aria-live="polite"><span class="dot"></span><span class="txt" data-i18n="status.local"></span></div>
+        <div id="status" class="status" role="status" aria-live="polite"><span class="dot"></span><span class="txt"></span></div>
       </div>
     </aside>
 
@@ -53,7 +59,7 @@
           <h2 data-i18n="msg.title"></h2>
           <p class="hint" data-i18n="msg.hint"></p>
           <label for="msg-text" class="sr" data-i18n="nav.message"></label>
-          <textarea spellcheck="false" id="msg-text" rows="6" maxlength="6000" data-i18n-ph="msg.placeholder"></textarea>
+          <textarea id="msg-text" rows="9" data-i18n-ph="msg.placeholder"></textarea>
           <div class="row">
             <button class="primary" id="msg-run" data-i18n="msg.run"></button>
             <span class="or" data-i18n="msg.or"></span>
@@ -68,16 +74,16 @@
         <div class="col input">
           <h2 data-i18n="id.title"></h2>
           <p class="hint" data-i18n="id.hint"></p>
-          <form id="id-form" class="grid" autocomplete="off">
-            <label><span data-i18n="id.name"></span><input maxlength="500" name="name" placeholder="Insp. Raj Sharma"></label>
-            <label><span data-i18n="id.handle"></span><input maxlength="500" name="handle" placeholder="@cybercell_official"></label>
-            <label><span data-i18n="id.email"></span><input maxlength="500" name="email" type="email" placeholder="name@domain.com"></label>
-            <label><span data-i18n="id.claim"></span><input maxlength="500" name="claim" placeholder="Police officer, Delhi Cyber Cell"></label>
-            <label class="wide"><span data-i18n="id.bio"></span><textarea name="bio" rows="2" maxlength="500"></textarea></label>
-            <label><span data-i18n="id.age"></span><input maxlength="500" name="accountAgeDays" type="number" min="0"></label>
-            <label><span data-i18n="id.posts"></span><input maxlength="500" name="posts" type="number" min="0"></label>
-            <label><span data-i18n="id.followers"></span><input maxlength="500" name="followers" type="number" min="0"></label>
-            <label><span data-i18n="id.following"></span><input maxlength="500" name="following" type="number" min="0"></label>
+          <form id="id-form" class="grid" autocomplete="off" onsubmit="return false">
+            <label><span data-i18n="id.name"></span><input name="name" placeholder="Insp. Raj Sharma"></label>
+            <label><span data-i18n="id.handle"></span><input name="handle" placeholder="@cybercell_official"></label>
+            <label><span data-i18n="id.email"></span><input name="email" type="email" placeholder="name@domain.com"></label>
+            <label><span data-i18n="id.claim"></span><input name="claim" placeholder="Police officer, Delhi Cyber Cell"></label>
+            <label class="wide"><span data-i18n="id.bio"></span><textarea name="bio" rows="2"></textarea></label>
+            <label><span data-i18n="id.age"></span><input name="accountAgeDays" type="number" min="0"></label>
+            <label><span data-i18n="id.posts"></span><input name="posts" type="number" min="0"></label>
+            <label><span data-i18n="id.followers"></span><input name="followers" type="number" min="0"></label>
+            <label><span data-i18n="id.following"></span><input name="following" type="number" min="0"></label>
             <label class="check"><input type="checkbox" name="hasPhoto" checked> <span data-i18n="id.photo"></span></label>
             <label class="check"><input type="checkbox" name="platformVerified"> <span data-i18n="id.verified"></span></label>
           </form>
@@ -97,31 +103,11 @@
             <span id="img-drop-text" data-i18n="img.drop"></span>
           </label>
           <label for="img-caption" data-i18n="img.caption"></label>
-          <input id="img-caption" maxlength="1000" data-i18n-ph="img.captionPh">
+          <input id="img-caption" data-i18n-ph="img.captionPh">
           <div class="row"><button class="primary" id="img-run" disabled data-i18n="img.run"></button><span class="or" data-i18n="img.or"></span></div>
           <div class="chips" id="img-samples"></div>
         </div>
         <div class="col output" id="img-out" aria-live="polite"><div class="empty" data-i18n="img.empty"></div></div>
-      </section>
-
-      <section id="panel-clip" role="tabpanel" aria-labelledby="tab-clip" class="panel" hidden>
-        <div class="col input">
-          <h2 data-i18n="clip.nav"></h2>
-          <p class="hint" data-i18n="clip.hint"></p>
-          <label class="drop"><input type="file" id="clip-file" accept="audio/*,video/*"><span data-i18n="clip.select"></span></label>
-          <div id="clip-preview"></div>
-          <label for="clip-text" data-i18n="clip.words"></label>
-          <textarea rows="4" id="clip-text" maxlength="6000"></textarea>
-          <div class="row">
-            <button class="primary" id="clip-run" data-i18n="clip.run" disabled></button>
-            <button class="ghost" id="clip-clear" data-i18n="clip.clear"></button>
-          </div>
-          <div class="chips">
-            <button class="chip" id="clip-demo" data-i18n="clip.demo"></button>
-            <button class="chip" id="video-demo" data-i18n="video.demo"></button>
-          </div>
-        </div>
-        <div class="col output" aria-live="polite" id="clip-out"><div class="empty" data-i18n="clip.empty"></div></div>
       </section>
 
       <!-- LAB -->
@@ -129,12 +115,14 @@
         <div class="col">
           <h2 data-i18n="lab.title"></h2>
           <p class="hint" data-i18n="lab.hint"></p>
-          <div class="row"><button class="primary" id="lab-run" data-i18n="lab.run"></button><button class="ghost" id="challenge" data-i18n="challenge.run"></button></div>
+          <div class="row"><button class="primary" id="lab-run" data-i18n="lab.run"></button><label class="check inline" id="lab-ai-wrap" hidden><input type="checkbox" id="lab-ai"> <span data-i18n="lab.ai"></span></label></div>
           <div id="lab-out" aria-live="polite"></div>
         </div>
       </section>
 
       <!-- INFO SECTIONS (filled from i18n.js) -->
+      <section id="panel-safety" role="tabpanel" aria-labelledby="tab-safety" class="panel single info-panel" hidden></section>
+      <section id="panel-law" role="tabpanel" aria-labelledby="tab-law" class="panel single info-panel" hidden></section>
       <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="panel single info-panel" hidden></section>
 
       <footer>
@@ -144,11 +132,12 @@
     </main>
   </div>
 
+  <script src="config.js"></script>
   <script src="i18n.js"></script>
   <script src="engine.js"></script>
   <script src="forensics.js"></script>
   <script src="samples.js"></script>
-  <script src="cases.js"></script>
   <script src="app.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>
